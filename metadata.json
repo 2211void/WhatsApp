@@ -1,0 +1,6 @@
+{
+  "name": "NameChat",
+  "description": "Name-only messaging app to chat and share photos and videos stored locally on your phone or laptop without cloud servers.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": []
+}

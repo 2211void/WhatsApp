@@ -1,0 +1,305 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Dynamic accent & outgoing bubble variables */
+:root {
+  --nc-accent: #008069;
+  --nc-accent-hover: #016f5b;
+  --nc-accent-soft: rgba(0, 128, 105, 0.12);
+  --nc-bubble-out: #d9fdd3;
+  --nc-bubble-out-text: #111b21;
+  --nc-on-accent: #ffffff;
+}
+.dark {
+  --nc-accent: #00a884;
+  --nc-accent-hover: #06cf9c;
+  --nc-accent-soft: rgba(0, 168, 132, 0.18);
+  --nc-bubble-out: #005c4b;
+  --nc-bubble-out-text: #e9edef;
+  --nc-on-accent: #0b141a;
+}
+
+:root[data-accent="ocean"] {
+  --nc-accent: #0284c7;
+  --nc-accent-hover: #0369a1;
+  --nc-accent-soft: rgba(2, 132, 199, 0.12);
+  --nc-bubble-out: #e0f2fe;
+}
+.dark[data-accent="ocean"] {
+  --nc-accent: #38bdf8;
+  --nc-accent-hover: #7dd3fc;
+  --nc-accent-soft: rgba(56, 189, 248, 0.18);
+  --nc-bubble-out: #075985;
+  --nc-bubble-out-text: #f0f9ff;
+}
+
+:root[data-accent="violet"] {
+  --nc-accent: #7c3aed;
+  --nc-accent-hover: #6d28d9;
+  --nc-accent-soft: rgba(124, 58, 237, 0.12);
+  --nc-bubble-out: #ede9fe;
+}
+.dark[data-accent="violet"] {
+  --nc-accent: #a78bfa;
+  --nc-accent-hover: #c4b5fd;
+  --nc-accent-soft: rgba(167, 139, 250, 0.18);
+  --nc-bubble-out: #4c1d95;
+  --nc-bubble-out-text: #f5f3ff;
+}
+
+:root[data-accent="coral"] {
+  --nc-accent: #e11d48;
+  --nc-accent-hover: #be123c;
+  --nc-accent-soft: rgba(225, 29, 72, 0.12);
+  --nc-bubble-out: #ffe4e6;
+}
+.dark[data-accent="coral"] {
+  --nc-accent: #fb7185;
+  --nc-accent-hover: #fda4af;
+  --nc-accent-soft: rgba(251, 113, 133, 0.18);
+  --nc-bubble-out: #881337;
+  --nc-bubble-out-text: #fff1f2;
+}
+
+:root[data-accent="amber"] {
+  --nc-accent: #d97706;
+  --nc-accent-hover: #b45309;
+  --nc-accent-soft: rgba(217, 119, 6, 0.14);
+  --nc-bubble-out: #fef3c7;
+}
+.dark[data-accent="amber"] {
+  --nc-accent: #fbbf24;
+  --nc-accent-hover: #fcd34d;
+  --nc-accent-soft: rgba(251, 191, 36, 0.18);
+  --nc-bubble-out: #78350f;
+  --nc-bubble-out-text: #fffbeb;
+}
+
+.nc-accent-bg {
+  background-color: var(--nc-accent);
+  color: var(--nc-on-accent);
+}
+.nc-accent-bg:hover {
+  background-color: var(--nc-accent-hover);
+}
+.nc-accent-text {
+  color: var(--nc-accent);
+}
+.nc-accent-soft {
+  background-color: var(--nc-accent-soft);
+}
+.nc-bubble-out {
+  background-color: var(--nc-bubble-out);
+  color: var(--nc-bubble-out-text);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+}
+
+/* --- Curated Animated Wallpapers (Light + Dark) --- */
+@keyframes mesh-drift {
+  0% {
+    background-position: 0% 50%, 100% 0%, 50% 100%, 0% 0%;
+  }
+  50% {
+    background-position: 100% 50%, 0% 100%, 50% 0%, 100% 100%;
+  }
+  100% {
+    background-position: 0% 50%, 100% 0%, 50% 100%, 0% 0%;
+  }
+}
+
+.chat-wallpaper {
+  background-color: #efece6;
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23111b21' stroke-width='0.9' stroke-opacity='0.045'%3E%3Cpath d='M20 26a12 12 0 1 1 16 11l-4 7-4-6a12 12 0 0 1-8-12Z'/%3E%3Crect x='74' y='18' width='22' height='16' rx='4'/%3E%3Ccircle cx='85' cy='26' r='3.5'/%3E%3Cpath d='M24 88l8-10 7 8 5-5 8 7Z'/%3E%3Cpath d='M78 74h18a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H84l-6 5v-5a5 5 0 0 1-5-5V79a5 5 0 0 1 5-5Z'/%3E%3Cpath d='M52 54l10-6v12Z'/%3E%3Ccircle cx='57' cy='54' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  transition: background-color 0.35s ease;
+}
+.dark .chat-wallpaper {
+  background-color: #0b141a;
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e9edef' stroke-width='0.9' stroke-opacity='0.04'%3E%3Cpath d='M20 26a12 12 0 1 1 16 11l-4 7-4-6a12 12 0 0 1-8-12Z'/%3E%3Crect x='74' y='18' width='22' height='16' rx='4'/%3E%3Ccircle cx='85' cy='26' r='3.5'/%3E%3Cpath d='M24 88l8-10 7 8 5-5 8 7Z'/%3E%3Cpath d='M78 74h18a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H84l-6 5v-5a5 5 0 0 1-5-5V79a5 5 0 0 1 5-5Z'/%3E%3Cpath d='M52 54l10-6v12Z'/%3E%3Ccircle cx='57' cy='54' r='10'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+:root[data-wallpaper="aurora"] .chat-wallpaper {
+  background-color: #eef5f4;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 15% 20%, rgba(16, 185, 129, 0.24), transparent 65%),
+    radial-gradient(ellipse 55% 60% at 85% 15%, rgba(99, 102, 241, 0.22), transparent 65%),
+    radial-gradient(ellipse 60% 55% at 75% 85%, rgba(236, 72, 153, 0.18), transparent 65%),
+    linear-gradient(135deg, #f2fbf7 0%, #eef2ff 50%, #fdf2f8 100%);
+  background-size: 160% 160%;
+  animation: mesh-drift 20s ease-in-out infinite;
+}
+.dark[data-wallpaper="aurora"] .chat-wallpaper {
+  background-color: #061317;
+  background-image:
+    radial-gradient(ellipse 60% 55% at 12% 18%, rgba(0, 168, 132, 0.34), transparent 65%),
+    radial-gradient(ellipse 60% 55% at 88% 18%, rgba(99, 102, 241, 0.34), transparent 65%),
+    radial-gradient(ellipse 65% 55% at 65% 88%, rgba(217, 70, 239, 0.22), transparent 65%),
+    linear-gradient(145deg, #041317 0%, #0d1229 52%, #1b0d24 100%);
+  background-size: 160% 160%;
+  animation: mesh-drift 20s ease-in-out infinite;
+}
+
+:root[data-wallpaper="cosmic"] .chat-wallpaper {
+  background-color: #eef2ff;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.28), transparent 55%),
+    radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.24), transparent 55%),
+    radial-gradient(circle at 50% 95%, rgba(20, 184, 166, 0.18), transparent 55%),
+    linear-gradient(160deg, #eff6ff 0%, #f5f3ff 60%, #ecfeff 100%);
+  background-size: 150% 150%;
+  animation: mesh-drift 24s ease-in-out infinite;
+}
+.dark[data-wallpaper="cosmic"] .chat-wallpaper {
+  background-color: #050814;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+    radial-gradient(ellipse 60% 50% at 15% 20%, rgba(56, 189, 248, 0.28), transparent 65%),
+    radial-gradient(ellipse 55% 55% at 85% 75%, rgba(124, 58, 237, 0.34), transparent 65%),
+    linear-gradient(160deg, #050814 0%, #0c1230 55%, #071e26 100%);
+  background-size: 46px 46px, 160% 160%, 160% 160%, 100% 100%;
+  animation: mesh-drift 24s ease-in-out infinite;
+}
+
+:root[data-wallpaper="sunset"] .chat-wallpaper {
+  background-color: #fff1f2;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 15% 15%, rgba(251, 146, 60, 0.28), transparent 65%),
+    radial-gradient(ellipse 60% 55% at 85% 25%, rgba(244, 63, 94, 0.22), transparent 65%),
+    radial-gradient(ellipse 65% 55% at 50% 90%, rgba(168, 85, 247, 0.18), transparent 65%),
+    linear-gradient(145deg, #fff7ed 0%, #fff1f2 50%, #faf5ff 100%);
+  background-size: 155% 155%;
+  animation: mesh-drift 22s ease-in-out infinite;
+}
+.dark[data-wallpaper="sunset"] .chat-wallpaper {
+  background-color: #160a14;
+  background-image:
+    radial-gradient(ellipse 60% 50% at 15% 15%, rgba(251, 113, 133, 0.28), transparent 65%),
+    radial-gradient(ellipse 55% 55% at 85% 25%, rgba(249, 115, 22, 0.22), transparent 65%),
+    radial-gradient(ellipse 65% 55% at 55% 88%, rgba(139, 92, 246, 0.28), transparent 65%),
+    linear-gradient(145deg, #160a14 0%, #2a0f22 50%, #14122b 100%);
+  background-size: 155% 155%;
+  animation: mesh-drift 22s ease-in-out infinite;
+}
+
+:root[data-wallpaper="jade"] .chat-wallpaper {
+  background-color: #ecfdf5;
+  background-image:
+    radial-gradient(ellipse 60% 55% at 15% 20%, rgba(16, 185, 129, 0.28), transparent 65%),
+    radial-gradient(ellipse 55% 55% at 85% 75%, rgba(6, 182, 212, 0.24), transparent 65%),
+    linear-gradient(150deg, #ecfdf5 0%, #f0fdfa 55%, #f0f9ff 100%);
+  background-size: 150% 150%;
+  animation: mesh-drift 19s ease-in-out infinite;
+}
+.dark[data-wallpaper="jade"] .chat-wallpaper {
+  background-color: #031514;
+  background-image:
+    radial-gradient(ellipse 60% 55% at 15% 20%, rgba(16, 185, 129, 0.34), transparent 65%),
+    radial-gradient(ellipse 60% 55% at 85% 75%, rgba(34, 211, 238, 0.24), transparent 65%),
+    linear-gradient(150deg, #031514 0%, #052623 55%, #072030 100%);
+  background-size: 150% 150%;
+  animation: mesh-drift 19s ease-in-out infinite;
+}
+
+/* Luminous story / vibe gradient ring */
+.vibe-ring {
+  background: conic-gradient(from 0deg, #00a884, #38bdf8, #a78bfa, #fb7185, #fbbf24, #00a884);
+}
+
+/* iOS-style frosted translucent glass chrome */
+.ios-glass {
+  background-color: rgba(247, 246, 243, 0.82);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+}
+.dark .ios-glass {
+  background-color: rgba(17, 27, 33, 0.78);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+}
+
+.ios-glass-light {
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+}
+.dark .ios-glass-light {
+  background-color: rgba(28, 39, 46, 0.86);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.thin-scroll {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(17, 27, 33, 0.16) transparent;
+}
+.dark .thin-scroll {
+  scrollbar-color: rgba(233, 237, 239, 0.16) transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(17, 27, 33, 0.16);
+  border-radius: 9999px;
+}
+.dark .thin-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(233, 237, 239, 0.16);
+}
+
+@keyframes typing-bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: typing-bounce 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

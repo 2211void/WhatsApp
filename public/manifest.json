@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "NameChat",
+  "short_name": "NameChat",
+  "description": "Name-only local messaging app with photo and video sharing stored on your device.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#EFECE6",
+  "theme_color": "#008069",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
